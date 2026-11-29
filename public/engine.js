@@ -1,0 +1,7 @@
+(function(root){
+'use strict';
+function pay(a){const out=[];if(a.total!==a.labor+a.material+a.travel+a.tax)out.push('Declared total differs from itemized charges.');if(a.total>a.limit)out.push('Invoice exceeds approved expenditure limit.');if(!a.completed)out.push('Work order is not marked complete.');if(a.duplicate)out.push('Invoice identifier already exists.');if(a.requiresEvidence===null)out.push('UNKNOWN: customer evidence policy has not been configured.');else if(a.requiresEvidence&&!a.evidence)out.push('Required completion evidence is missing.');return out;}
+function bid(a){const out=[];if(a.revised!==a.original)out.push('Scope revision: '+a.original+' → '+a.revised+' visits per week. Annual labor variance: $'+((a.revised-a.original)*a.crew*a.hours*a.wage*52).toLocaleString('en-US')+'.');if(!a.attachment)out.push('Mandatory insurance attachment is missing.');if(!a.ack)out.push('Latest addendum has not been acknowledged.');return out;}
+function agent(a){const out=[];if(a.missing>0)out.push(a.missing+' expected source records are missing.');if(a.duplicates>0)out.push(a.duplicates+' unexpected duplicate rows detected.');if(a.wrong>0)out.push(a.wrong+' matched records contain incorrect data.');if(a.late>0)out.push(a.late+' matched records missed the modeled deadline.');return out;}
+const api={pay,bid,agent};if(typeof module!=='undefined')module.exports=api;else root.Verify=api;
+})(typeof window==='undefined'?globalThis:window);
